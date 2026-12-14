@@ -1,0 +1,37 @@
+AI used = Claude (Opus 5.5, claude.ai)
+Conversation share link = https://claude.ai/share/74a638bf-8392-431a-aa2d-d421e8f6f483
+
+DRAFT — these are the real questions from my conversation. Rewrite the answers in my own words before submitting.
+
+Q1: Am I checking the box to use the launch template again, or building an entirely new template? I don't see "Launch instance from template", only "Create launch template".
+AI's answer, in my own words: Reuse the same template every run. Tick the checkbox next to it, then open the Actions menu and choose "Launch instance from template". "Create launch template" would build a second one I don't need.
+How I checked it: I ticked my template, opened Actions, and the option was there. The launch screen pre-filled my AMI, t3.micro, and seir-lab-sg. I launched runs 2 through 7 this way.
+
+Q2: Do I need to go into lab0 and type "claude" (Claude Code) to do the lab?
+AI's answer, in my own words: No. Building the template and launching happen in the AWS console in the browser. I only needed to open the user data script in VS Code to copy it. Claude Code is optional here and is used in Lesson 2.
+How I checked it: I re-read the Lab 0 runbook. Every step is in the AWS console or the EC2 terminal, and none of them uses Claude Code.
+
+Q3: Why did the AI tell me to switch the user data script from CRLF to LF before pasting it?
+AI's answer, in my own words: My Windows clone had Windows line endings (CRLF). Linux can fail on them with "/bin/bash^M: bad interpreter", and the dashboard would never appear.
+How I checked it: VS Code's status bar showed "CRLF" on seir_ec2_userdata.sh. After switching to LF and pasting, the Chewbacca dashboard appeared on every instance, which proves the script ran.
+
+Q4: Why did the AI tell me to add the EC2 Instance Connect prefix list to my security group?
+AI's answer, in my own words: The browser "EC2 Instance Connect" button connects from AWS's network, not from my computer. With SSH allowed only from "My IP", the connection would be refused.
+How I checked it: I added SSH from the prefix list com.amazonaws.us-east-1.ec2-instance-connect, and Connect worked on the first try for every run.
+
+Q5: Which steps do I run for each lab run, and what must the screenshot show?
+AI's answer, in my own words: Steps 0–4 of the runbook. The screenshot must show the ID line (whoami, local date, instance-id, boot time from uptime -s) together with "Application startup complete." There can be no more than 3 run screenshots on the same local date.
+How I checked it: I re-read Section 3 of lab1.0_wk3_homework.md, which says the same thing. On each screenshot I compared the instance-id to the console, and the boot time to the local date (UTC is 5 hours ahead of Eastern).
+
+Q6: Do I terminate the instances before running the git commands?
+AI's answer, in my own words: The order doesn't matter, because git only touches files on my PC. Terminate first anyway so the instances stop costing money.
+How I checked it: I terminated runs 4–6 and confirmed "Terminated" in the console. Then the git push succeeded (commit 185502a).
+
+Q7: Why did "git clone" fail on run 4 with "destination path already exists"?
+AI's answer, in my own words: I had opened a second and a third browser tab on the same instance (run 4), so my second paste tried to clone a repo that was already there. I needed to connect to run 5 and run 6 separately.
+How I checked it: The bottom strip of both tabs said "seir-run4" with the same instance ID. The first tab already showed "Installation complete."
+
+Where the AI was wrong, vague, or out of date:
+- On Friday the AI said I had missed the Lab 0 dashboard screenshot for deployment 3 and should take it on Run 4. When it extracted the images from my Word file the next day, the deployment-3 dashboard was already there (i-0ee62fdb26d67cc66, 54.92.203.238). I found out by looking at the extracted images.
+- The AI said it had sent git_clone.jpg as a file card in the chat, but the file did not show up on my screen. I took the screenshot myself with Snipping Tool instead.
+- Its first schedule assumed I could start Lesson 1 runs on Thursday morning. Because of the 3-per-day rule I had to re-plan (3 Fri, 3 Sat, 1 Sun). I checked the rule in Section 3 of the homework file.

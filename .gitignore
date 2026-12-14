@@ -1,0 +1,4 @@
+.env
+*.docx
+~$*
+*hooks.slack.com*
